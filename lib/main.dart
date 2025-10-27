@@ -66,7 +66,7 @@ class MyStateLess extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           width: 200,
-          height: 200,
+          height: 100,
           transform: Matrix4.rotationZ(0.2),
           alignment: Alignment.bottomLeft,
           margin: EdgeInsets.all(24),
@@ -138,6 +138,46 @@ class MyStateLess extends StatelessWidget {
           onPressed: () {}, // nếu null thì là disable
           icon: Icon(Icons.read_more),
           label: Text("OutlinedButton Icon"),
+        ),
+        Row(
+          children: [
+            Expanded(flex: 3, child: Container(color: Colors.blue, height: 50)),
+            Expanded(
+              flex: 1,
+              child: Container(color: Colors.green, height: 50),
+            ),
+            Expanded(flex: 2, child: Container(color: Colors.red, height: 50)),
+          ],
+        ),
+        Container(
+          width: double.infinity,
+          height: 100,
+          color: Colors.orange,
+          child: Stack(
+            fit: StackFit.loose,
+            clipBehavior: Clip.none,
+            // fit: StackFit.expand,
+            // alignment: Alignment.center,
+            // textDirection: TextDirection.rtl,
+            children: [
+              Container(width: 200, height: 100, color: Colors.deepPurple),
+              Positioned(
+                left: 10,
+                top: 10,
+                bottom: 10,
+                child: Container(width: 50, height: 0, color: Colors.purple),
+              ),
+              Positioned(
+                right: 100,
+                top: 10,
+                child: Container(width: 50, height: 200, color: Colors.purple),
+              ),
+              Align(
+                alignment: Alignment.bottomRight,
+                child: Container(width: 50, height: 50, color: Colors.pink),
+              ),
+            ],
+          ),
         ),
       ],
     );
